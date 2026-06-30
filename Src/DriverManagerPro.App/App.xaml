@@ -1,0 +1,19 @@
+<Application
+    x:Class="DriverManagerPro.App.App"
+    xmlns="http://schemas.microsoft.com/winfx/2000/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+    xmlns:local="using:DriverManagerPro.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+            
+            <SolidColorBrush x:Key="BrandPrimary" Color="#0D6EFD"/>
+            <SolidColorBrush x:Key="StatusSuccess" Color="#198754"/>
+            <SolidColorBrush x:Key="StatusWarning" Color="#FFC107"/>
+            <SolidColorBrush x:Key="StatusDanger" Color="#DC3545"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
+

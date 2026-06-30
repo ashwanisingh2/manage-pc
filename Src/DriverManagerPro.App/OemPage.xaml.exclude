@@ -1,0 +1,68 @@
+<Page
+    x:Class="DriverManagerPro.App.Views.OemPage"
+    xmlns="http://schemas.microsoft.com/winfx/2000/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid Padding="24" RowDefinitions="Auto,*,Auto" RowSpacing="24">
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Spacing="4">
+            <TextBlock Text="Hardware OEM Support Center" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="Direct resolution of official driver pages. Unofficial driver downloads are blocked." Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+        </StackPanel>
+
+        <!-- System Model Specs -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="24">
+            <!-- Hardware Spec Table -->
+            <Border Grid.Column="0" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Padding="20" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="System Hardware Profile" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,8"/>
+                    
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="Manufacturer" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                        <TextBlock Text="{Binding Manufacturer}" Style="{StaticResource BodyTextBlockStyle}"/>
+                    </StackPanel>
+                    
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="Computer Model" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                        <TextBlock Text="{Binding Model}" Style="{StaticResource BodyTextBlockStyle}"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="Serial Number / Service Tag" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                        <TextBlock Text="{Binding SerialNumber}" Style="{StaticResource BodyTextBlockStyle}"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="Motherboard Hardware" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                        <TextBlock Text="{Binding Motherboard}" Style="{StaticResource BodyTextBlockStyle}"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="System SKU / Product Code" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                        <TextBlock Text="{Binding ProductNumber}" Style="{StaticResource BodyTextBlockStyle}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- OEM Link Actions -->
+            <Border Grid.Column="1" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Padding="20">
+                <StackPanel VerticalAlignment="Center" Spacing="20">
+                    <SymbolIcon Symbol="Link" Width="48" Height="48" Foreground="{StaticResource BrandPrimary}"/>
+                    
+                    <TextBlock Text="Access Support Download Center" Style="{StaticResource SubtitleTextBlockStyle}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Query official server databases to check configurations matching current service tag credentials." TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+
+                    <Button Content="Open Official OEM Support Page" Command="{Binding OpenDriverPageCommand}" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Center" Padding="24,12"/>
+                    <Button Content="Re-Scan System Assets" Command="{Binding ScanOemCommand}" HorizontalAlignment="Center" Padding="24,12"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Footer -->
+        <TextBlock Grid.Row="2" Text="Verify hardware details prior to update installation." Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+    </Grid>
+</Page>

@@ -1,0 +1,43 @@
+<Page
+    x:Class="DriverManagerPro.App.Views.LogsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2000/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid Padding="16" RowDefinitions="Auto,*,Auto" RowSpacing="12">
+        <!-- Actions Console -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0" Spacing="4">
+                <TextBlock Text="Execution Logs Console" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="Trace background processes, SetupAPI native invocations, DISM/PnPUtil feedback output results." Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+            </StackPanel>
+            
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <Button Content="Clear Logs Log" Command="{Binding ClearLogsCommand}"/>
+                <Button Content="Refresh Log Console" Command="{Binding RefreshLogsCommand}" Style="{StaticResource AccentButtonStyle}"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Log List Box -->
+        <Border Grid.Row="1" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Background="Black" Padding="12">
+            <ScrollViewer>
+                <ItemsControl ItemsSource="{Binding LogEntries}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="11" Foreground="LightGreen" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Status details -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+            <TextBlock Grid.Column="0" Text="{Binding LogFilePath, StringFormat='Log Path: \{0\}'}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}" FontSize="11"/>
+            <TextBlock Grid.Column="1" Text="Console Status: Monitoring active" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}" FontSize="11"/>
+        </Grid>
+    </Grid>
+</Page>

@@ -1,0 +1,36 @@
+<Page
+    x:Class="DriverManagerPro.App.Views.ShellPage"
+    xmlns="http://schemas.microsoft.com/winfx/2000/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid>
+        <NavigationView x:Name="NavView"
+                        PaneDisplayMode="Left"
+                        IsBackButtonVisible="Collapsed"
+                        IsSettingsVisible="True"
+                        Header="Driver Manager Pro Dashboard"
+                        SelectionChanged="NavView_SelectionChanged">
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="Dashboard" Icon="Home" Tag="DashboardPage" />
+                <NavigationViewItemSeparator />
+                <NavigationViewItem Content="Driver Inventory" Icon="Document" Tag="InventoryPage" />
+                <NavigationViewItem Content="Missing Drivers" Icon="Report" Tag="MissingDriversPage" />
+                <NavigationViewItem Content="Driver Health" Icon="OutlineStar" Tag="HealthPage" />
+                <NavigationViewItem Content="Backup Drivers" Icon="Save" Tag="BackupPage" />
+                <NavigationViewItem Content="Restore Drivers" Icon="Refresh" Tag="RestorePage" />
+                <NavigationViewItem Content="OEM Support" Icon="Contact" Tag="OemPage" />
+                <NavigationViewItem Content="System Information" Icon="Folder" Tag="SystemInfoPage" />
+                <NavigationViewItem Content="Device Control" Icon="Setting" Tag="DeviceControlPage" />
+                <NavigationViewItem Content="System Restore" Icon="Calendar" Tag="RestorePointPage" />
+                <NavigationViewItem Content="Reports" Icon="AllApps" Tag="ReportsPage" />
+                <NavigationViewItem Content="Execution Logs" Icon="Help" Tag="LogsPage" />
+            </NavigationView.MenuItems>
+
+            <Frame x:Name="ContentFrame" Margin="12"/>
+        </NavigationView>
+    </Grid>
+</Page>

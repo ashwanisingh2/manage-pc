@@ -1,0 +1,99 @@
+<Page
+    x:Class="DriverManagerPro.App.Views.SystemInfoPage"
+    xmlns="http://schemas.microsoft.com/winfx/2000/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid Padding="16" RowDefinitions="Auto,*,Auto" RowSpacing="16">
+        <!-- Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0" Spacing="4">
+                <TextBlock Text="System Specifications Inventory" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="Local Windows hardware, BIOS version, memory configurations, security TPM modules, and encryption states." Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+            </StackPanel>
+            <Button Grid.Column="1" Content="Refresh Information" Command="{Binding LoadInfoCommand}" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- Main specs layout -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*">
+            <!-- Hardware profiles -->
+            <Border Grid.Column="0" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Padding="16" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" Margin="0,0,12,0">
+                <ScrollViewer>
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Hardware Specifications" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,8"/>
+                        
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Central Processor (CPU)" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                            <TextBlock Text="{Binding SystemInfo.CpuName}" Style="{StaticResource BodyTextBlockStyle}"/>
+                        </StackPanel>
+                        
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Installed Memory (RAM)" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                            <TextBlock Text="{Binding SystemInfo.RamAmount}" Style="{StaticResource BodyTextBlockStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Graphics Cards (GPU)" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                            <TextBlock Text="{Binding SystemInfo.GpuName}" Style="{StaticResource BodyTextBlockStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Storage Disk Drives" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                            <TextBlock Text="{Binding SystemInfo.DiskDrives}" Style="{StaticResource BodyTextBlockStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Sound Audio Devices" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                            <TextBlock Text="{Binding SystemInfo.AudioDevices}" Style="{StaticResource BodyTextBlockStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Windows settings profiles -->
+            <Border Grid.Column="1" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Padding="16">
+                <ScrollViewer>
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="OS &amp; Security Configuration" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,8"/>
+                        
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Operating System Platform" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                            <TextBlock Text="{Binding SystemInfo.WindowsVersion}" Style="{StaticResource BodyTextBlockStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Build Version Version" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                            <TextBlock Text="{Binding SystemInfo.BuildNumber}" Style="{StaticResource BodyTextBlockStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Platform Architecture" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                            <TextBlock Text="{Binding SystemInfo.Architecture}" Style="{StaticResource BodyTextBlockStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Trusted Platform Module (TPM)" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                            <TextBlock Text="{Binding SystemInfo.TpmStatus}" Style="{StaticResource BodyTextBlockStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Secure Boot Integration" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                            <TextBlock Text="{Binding SystemInfo.SecureBootStatus}" Style="{StaticResource BodyTextBlockStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="BitLocker Partition Encryption" FontWeight="SemiBold" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                            <TextBlock Text="{Binding SystemInfo.BitLockerStatus}" Style="{StaticResource BodyTextBlockStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- Status footer -->
+        <TextBlock Grid.Row="2" Text="Verify device specs." Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+    </Grid>
+</Page>

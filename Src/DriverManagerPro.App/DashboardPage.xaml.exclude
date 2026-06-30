@@ -1,0 +1,61 @@
+<Page
+    x:Class="DriverManagerPro.App.Views.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2000/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Padding="24" RowDefinitions="Auto,Auto,Auto,*" ColumnDefinitions="*">
+            <!-- Header Banner -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,24" Spacing="8">
+                <TextBlock Text="Welcome to Driver Manager Pro" Style="{StaticResource HeaderTextBlockStyle}" FontWeight="SemiBold" />
+                <TextBlock Text="Enterprise System Driver Management and Diagnostics Suite" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+            </StackPanel>
+
+            <!-- Overview Metrics Grid -->
+            <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="16" Margin="0,0,0,24">
+                <!-- Health Score Card -->
+                <Border Grid.Column="0" CornerRadius="8" Padding="20" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="System Driver Health" Style="{StaticResource SubtitleTextBlockStyle}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                        <TextBlock Text="92%" FontSize="48" FontWeight="Bold" Foreground="{StaticResource StatusSuccess}"/>
+                        <TextBlock Text="Optimal configuration. 2 unsigned driver warning flags." Style="{StaticResource CaptionTextBlockStyle}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Installed Drivers Card -->
+                <Border Grid.Column="1" CornerRadius="8" Padding="20" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Installed Drivers" Style="{StaticResource SubtitleTextBlockStyle}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                        <TextBlock Text="147" FontSize="48" FontWeight="Bold" Foreground="{StaticResource BrandPrimary}"/>
+                        <TextBlock Text="128 Microsoft and 19 Third-party packages loaded." Style="{StaticResource CaptionTextBlockStyle}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Unknown Devices Card -->
+                <Border Grid.Column="2" CornerRadius="8" Padding="20" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Missing Drivers" Style="{StaticResource SubtitleTextBlockStyle}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                        <TextBlock Text="0" FontSize="48" FontWeight="Bold" Foreground="{StaticResource StatusSuccess}"/>
+                        <TextBlock Text="All system plug-and-play objects initialized." Style="{StaticResource CaptionTextBlockStyle}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Shortcut Buttons Grid -->
+            <TextBlock Grid.Row="2" Text="Quick Operations Management" Style="{StaticResource SubheaderTextBlockStyle}" Margin="0,0,0,16"/>
+            <Grid Grid.Row="3" RowDefinitions="*,*" ColumnDefinitions="*,*,*" RowSpacing="16" ColumnSpacing="16">
+                <Button Grid.Row="0" Grid.Column="0" Content="Scan Device Inventory" HorizontalAlignment="Stretch" Padding="12,20" Style="{StaticResource AccentButtonStyle}" Click="ScanInventory_Click"/>
+                <Button Grid.Row="0" Grid.Column="1" Content="Back Up System Drivers" HorizontalAlignment="Stretch" Padding="12,20" Click="BackupDrivers_Click"/>
+                <Button Grid.Row="0" Grid.Column="2" Content="Detect Unknown Hardware" HorizontalAlignment="Stretch" Padding="12,20" Click="DetectMissing_Click"/>
+                
+                <Button Grid.Row="1" Grid.Column="0" Content="Verify Signatures Health" HorizontalAlignment="Stretch" Padding="12,20" Click="VerifyHealth_Click"/>
+                <Button Grid.Row="1" Grid.Column="1" Content="Open OEM Support Site" HorizontalAlignment="Stretch" Padding="12,20" Click="OpenOemSupport_Click"/>
+                <Button Grid.Row="1" Grid.Column="2" Content="System Checkpoints" HorizontalAlignment="Stretch" Padding="12,20" Click="RestorePoints_Click"/>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</Page>

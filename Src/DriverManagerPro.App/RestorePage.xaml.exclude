@@ -1,0 +1,74 @@
+<Page
+    x:Class="DriverManagerPro.App.Views.RestorePage"
+    xmlns="http://schemas.microsoft.com/winfx/2000/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="12">
+        <!-- Path Selection -->
+        <Border Grid.Row="0" CornerRadius="8" Padding="16" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="12" ColumnSpacing="12">
+                <StackPanel Grid.Row="0" Grid.Column="0" Spacing="4">
+                    <TextBlock Text="Select Driver Backup Source (Folder or ZIP File)" FontWeight="SemiBold"/>
+                    <TextBox Text="{Binding RestoreSourcePath, Mode=TwoWay}" PlaceholderText="C:\Users\...\DriverManagerPro\Backups\Backup_20260630"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Row="0" Grid.Column="1" VerticalAlignment="Bottom" Orientation="Horizontal" Spacing="16">
+                    <Button Content="Browse Folder" Click="Browse_Click"/>
+                    <Button Content="Verify &amp; Restore Drivers" Command="{Binding StartRestoreCommand}" Style="{StaticResource AccentButtonStyle}"/>
+                </StackPanel>
+
+                <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto" ColumnSpacing="12" Visibility="{Binding IsWorking, Converter={StaticResource NullToVisibilityConverter}, FallbackValue=Collapsed}">
+                    <ProgressBar Grid.Column="0" Value="{Binding ProgressValue}" Maximum="100" VerticalAlignment="Center" Height="8"/>
+                    <TextBlock Grid.Column="1" Text="{Binding StatusText}" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Driver List in Selection -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*">
+            <!-- Detected Packages -->
+            <Border Grid.Column="0" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Padding="12" Margin="0,0,12,0">
+                <Grid RowDefinitions="Auto,*">
+                    <TextBlock Grid.Row="0" Text="Detected Driver INF Packages" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,12"/>
+                    <ListView Grid.Row="1" ItemsSource="{Binding AvailableInfs}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Padding="4,8">
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <SymbolIcon Symbol="Setting"/>
+                                        <TextBlock Text="{Binding}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </Border>
+
+            <!-- Warnings and Restore configurations -->
+            <Border Grid.Column="1" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" Padding="16">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="Restore Configuration" Style="{StaticResource SubtitleTextBlockStyle}"/>
+                    
+                    <CheckBox Content="Silent Installation Mode" IsChecked="{Binding IsSilent, Mode=TwoWay}"/>
+                    <CheckBox Content="Prompt Reboot If Required" IsChecked="{Binding RebootIfRequired, Mode=TwoWay}"/>
+
+                    <Border CornerRadius="6" Padding="12" Background="#FFF3CD" BorderBrush="#FFE69C" BorderThickness="1">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="System Administrator Warnings" FontWeight="Bold" Foreground="#664D03"/>
+                            <TextBlock Text="• Check that you have generated a system restore point checkpoint before applying older or third-party backup packages." TextWrapping="Wrap" FontSize="12" Foreground="#664D03"/>
+                            <TextBlock Text="• Confirm target architectures match the current operational OS build platform before restoring system critical files." TextWrapping="Wrap" FontSize="12" Foreground="#664D03"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Status footer -->
+        <TextBlock Grid.Row="2" Text="{Binding StatusText}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+    </Grid>
+</Page>

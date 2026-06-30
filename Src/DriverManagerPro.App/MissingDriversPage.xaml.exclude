@@ -1,0 +1,96 @@
+<Page
+    x:Class="DriverManagerPro.App.Views.MissingDriversPage"
+    xmlns="http://schemas.microsoft.com/winfx/2000/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:DriverManagerPro.Core.Models"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16">
+        <!-- Actions Banner -->
+        <Grid Grid.Row="0" Margin="0,0,0,16" ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0" Spacing="4">
+                <TextBlock Text="Missing Drivers and Unknown Devices" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="PnP Nodes reporting Error Code 28 (Driver Not Installed) or configuration failures." Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+            </StackPanel>
+            <Button Grid.Column="1" Content="Scan Unknown Hardware" Command="{Binding ScanCommand}" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- Devices List -->
+        <Grid Grid.Row="1" ColumnDefinitions="2*,*">
+            <Border Grid.Column="0" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Padding="4" Margin="0,0,12,0">
+                <Grid>
+                    <ProgressRing IsActive="{Binding IsLoading}" HorizontalAlignment="Center" VerticalAlignment="Center" Width="48" Height="48"/>
+                    
+                    <ListView ItemsSource="{Binding MissingDevices}" SelectedItem="{Binding SelectedDevice, Mode=TwoWay}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,Auto" Padding="8,4">
+                                    <StackPanel Grid.Column="0" Spacing="2">
+                                        <TextBlock Text="{Binding DeviceName}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding HardwareId}" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                                        <Border CornerRadius="4" Padding="6,2" Background="{StaticResource StatusDanger}">
+                                            <TextBlock Text="Code 28" FontSize="10" Foreground="White" FontWeight="Bold"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding Severity}" VerticalAlignment="Center" Foreground="{StaticResource StatusDanger}" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="12" Visibility="{Binding MissingDevices.Count, Converter={StaticResource NullToVisibilityInverseConverter}, FallbackValue=Collapsed}">
+                        <TextBlock Text="No missing or broken devices detected." Style="{StaticResource SubtitleTextBlockStyle}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="All system plug-and-play nodes have valid configurations loaded." Style="{StaticResource CaptionTextBlockStyle}" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Device Properties Detail Split -->
+            <Border Grid.Column="1" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" Padding="16">
+                <ScrollViewer>
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Missing Device Details" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,8" />
+                        
+                        <StackPanel Visibility="{Binding SelectedDevice, Converter={StaticResource NullToVisibilityConverter}, FallbackValue=Collapsed}">
+                            <TextBlock Text="Device Name" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding SelectedDevice.DeviceName}" TextWrapping="Wrap" Margin="0,0,0,12" />
+
+                            <TextBlock Text="Hardware ID" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding SelectedDevice.HardwareId}" TextWrapping="Wrap" FontSize="11" Margin="0,0,0,12" />
+
+                            <TextBlock Text="Vendor ID" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding SelectedDevice.VendorId}" Margin="0,0,0,12" />
+
+                            <TextBlock Text="Device ID" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding SelectedDevice.DeviceId}" Margin="0,0,0,12" />
+
+                            <TextBlock Text="Problem Code" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding SelectedDevice.ProblemCode}" Margin="0,0,0,12" />
+
+                            <TextBlock Text="Action Status" FontWeight="SemiBold" />
+                            <TextBlock Text="Requires manual restore point or OEM package installation." Margin="0,0,0,12" />
+
+                            <TextBlock Text="Recommended Provider" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding SelectedDevice.RecommendedOem}" Margin="0,0,0,12" />
+                        </StackPanel>
+
+                        <TextBlock Text="Select an unknown device to inspect parameters." 
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,48,0,0"
+                                   Visibility="{Binding SelectedDevice, Converter={StaticResource NullToVisibilityInverseConverter}, FallbackValue=Visible}"
+                                   Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- Summary Footer -->
+        <Grid Grid.Row="2" Margin="0,8,0,0">
+            <TextBlock Text="Verify device installation configurations." Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+        </Grid>
+    </Grid>
+</Page>

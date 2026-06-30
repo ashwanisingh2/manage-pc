@@ -1,0 +1,85 @@
+<Page
+    x:Class="DriverManagerPro.App.Views.HealthPage"
+    xmlns="http://schemas.microsoft.com/winfx/2000/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="16">
+        <!-- Actions Panel -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0" Spacing="4">
+                <TextBlock Text="System Drivers Health Diagnostics" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="Analyze driver signatures integrity, Digital Certificate structures, expired properties, and duplicate device entities." Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+            </StackPanel>
+            <Button Grid.Column="1" Content="Analyze Driver Health" Command="{Binding RunAnalysisCommand}" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- Results split view -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,2*">
+            <!-- Health Gauge -->
+            <Border Grid.Column="0" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Padding="20" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" Margin="0,0,12,0">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
+                    <TextBlock Text="Overall Score" Style="{StaticResource SubtitleTextBlockStyle}" HorizontalAlignment="Center"/>
+                    
+                    <Grid Width="160" Height="160">
+                        <ProgressRing Value="{Binding HealthScore}" Maximum="100" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Width="140" Height="140" StrokeThickness="12"/>
+                        <TextBlock Text="{Binding HealthScore, StringFormat='\{0\}%'}" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <StackPanel Spacing="4" HorizontalAlignment="Center">
+                        <TextBlock Text="{Binding Report.TotalDriversCount, StringFormat='Total Checked: \{0\}'}" FontSize="12" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding Report.UnsignedCount, StringFormat='Unsigned: \{0\}'}" FontSize="12" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding Report.BrokenCount, StringFormat='Broken: \{0\}'}" FontSize="12" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Warnings / Recommendations -->
+            <Grid Grid.Column="1" RowDefinitions="*,*" RowSpacing="12">
+                <!-- Warnings -->
+                <Border Grid.Row="0" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Padding="16">
+                    <Grid RowDefinitions="Auto,*">
+                        <TextBlock Grid.Row="0" Text="Detected Warnings" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,8" Foreground="{StaticResource StatusWarning}"/>
+                        <ListView Grid.Row="1" ItemsSource="{Binding Warnings}">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="4,8">
+                                        <StackPanel Orientation="Horizontal" Spacing="12">
+                                            <SymbolIcon Symbol="Warning" Foreground="{StaticResource StatusWarning}"/>
+                                            <TextBlock Text="{Binding}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Grid>
+                </Border>
+
+                <!-- Recommendations -->
+                <Border Grid.Row="1" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Padding="16">
+                    <Grid RowDefinitions="Auto,*">
+                        <TextBlock Grid.Row="0" Text="Recommendations" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,8" Foreground="{StaticResource BrandPrimary}"/>
+                        <ListView Grid.Row="1" ItemsSource="{Binding Recommendations}">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="4,8">
+                                        <StackPanel Orientation="Horizontal" Spacing="12">
+                                            <SymbolIcon Symbol="Accept" Foreground="{StaticResource BrandPrimary}"/>
+                                            <TextBlock Text="{Binding}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Status footer -->
+        <TextBlock Grid.Row="2" Text="Driver Manager signature scanning results." Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+    </Grid>
+</Page>

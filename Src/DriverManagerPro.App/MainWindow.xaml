@@ -1,0 +1,14 @@
+<Window
+    x:Class="DriverManagerPro.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2000/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+    xmlns:local="using:DriverManagerPro.App"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="Driver Manager Pro">
+
+    <Grid>
+    </Grid>
+</Window>
+

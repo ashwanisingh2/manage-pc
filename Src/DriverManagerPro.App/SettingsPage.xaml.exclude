@@ -1,0 +1,57 @@
+<Page
+    x:Class="DriverManagerPro.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2000/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid Padding="24" RowDefinitions="Auto,*,Auto" RowSpacing="24">
+        <!-- Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0" Spacing="4">
+                <TextBlock Text="Application Settings Configurations" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="Manage theme preferences, backup directory paths, network proxies, and console logging verbosity levels." Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+            </StackPanel>
+            <Button Grid.Column="1" Content="Save Configurations" Command="{Binding SaveCommand}" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- Settings parameters Form -->
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="20" MaxWidth="800" HorizontalAlignment="Left">
+                <!-- Theme Preferences -->
+                <TextBlock Text="Theme Preference" Style="{StaticResource SubtitleTextBlockStyle}"/>
+                <ComboBox SelectedIndex="{Binding ThemeIndex, Mode=TwoWay}" Width="200">
+                    <ComboBoxItem Content="Light"/>
+                    <ComboBoxItem Content="Dark"/>
+                </ComboBox>
+
+                <!-- Folders Paths -->
+                <TextBlock Text="Folder Locations" Style="{StaticResource SubtitleTextBlockStyle}"/>
+                <TextBox Header="Export Target Directory" Text="{Binding ExportFolder, Mode=TwoWay}" Margin="0,0,0,8"/>
+                <TextBox Header="Backup Target Directory" Text="{Binding BackupFolder, Mode=TwoWay}"/>
+
+                <!-- Update and Notification Toggle -->
+                <TextBlock Text="Notifications &amp; Auto-Update" Style="{StaticResource SubtitleTextBlockStyle}"/>
+                <ToggleSwitch Header="Auto-Scan System Updates" IsOn="{Binding AutoUpdate, Mode=TwoWay}"/>
+                <ToggleSwitch Header="Enable Toast Alerts" IsOn="{Binding EnableNotifications, Mode=TwoWay}"/>
+
+                <!-- Proxy Configurations -->
+                <TextBlock Text="Proxy Server Configuration" Style="{StaticResource SubtitleTextBlockStyle}"/>
+                <TextBox Header="Proxy Endpoint Server" Text="{Binding ProxyAddress, Mode=TwoWay}" PlaceholderText="E.g., http://proxy.corporate.net:8080"/>
+
+                <!-- Logging Level -->
+                <TextBlock Text="Console Logging Level" Style="{StaticResource SubtitleTextBlockStyle}"/>
+                <ComboBox SelectedIndex="{Binding LoggingLevelIndex, Mode=TwoWay}" Width="200">
+                    <ComboBoxItem Content="Info"/>
+                    <ComboBoxItem Content="Warning"/>
+                    <ComboBoxItem Content="Error"/>
+                </ComboBox>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Status footer -->
+        <TextBlock Grid.Row="2" Text="{Binding StatusText}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+    </Grid>
+</Page>

@@ -1,0 +1,102 @@
+<Page
+    x:Class="DriverManagerPro.App.Views.InventoryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2000/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:DriverManagerPro.Core.Models"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16">
+        <!-- Search and Filters Panel -->
+        <StackPanel Grid.Row="0" Spacing="12" Margin="0,0,0,16">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <TextBox Grid.Column="0" PlaceholderText="Search inventory (name, manufacturer, INF file, hardware ID)..." Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1" Content="Scan System Inventory" Command="{Binding LoadDriversCommand}" Style="{StaticResource AccentButtonStyle}"/>
+            </Grid>
+
+            <!-- Filters Checks -->
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <CheckBox Content="Microsoft Drivers" IsChecked="{Binding FilterMicrosoft, Mode=TwoWay}" />
+                <CheckBox Content="Third-party Drivers" IsChecked="{Binding FilterThirdParty, Mode=TwoWay}" />
+                <CheckBox Content="Unsigned Drivers" IsChecked="{Binding FilterUnsigned, Mode=TwoWay}" />
+                <CheckBox Content="Disabled Devices" IsChecked="{Binding FilterDisabled, Mode=TwoWay}" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Dynamic Main Split Layout -->
+        <Grid Grid.Row="1" ColumnDefinitions="2*,*">
+            <!-- Drivers List -->
+            <Border Grid.Column="0" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Padding="4" Margin="0,0,12,0">
+                <Grid>
+                    <ProgressRing IsActive="{Binding IsLoading}" HorizontalAlignment="Center" VerticalAlignment="Center" Width="48" Height="48"/>
+                    
+                    <ListView ItemsSource="{Binding FilteredDrivers}" SelectedItem="{Binding SelectedDriver, Mode=TwoWay}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,Auto" Padding="8,4">
+                                    <StackPanel Grid.Column="0" Spacing="2">
+                                        <TextBlock Text="{Binding FriendlyName}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding Manufacturer}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="{Binding Version}" VerticalAlignment="Center"/>
+                                        <Border CornerRadius="4" Padding="6,2" VerticalAlignment="Center" Background="{ThemeResource BrandPrimary}">
+                                            <TextBlock Text="{Binding InfFile}" FontSize="10" Foreground="White"/>
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </Border>
+
+            <!-- Details Sidebar Panel -->
+            <Border Grid.Column="1" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" Padding="16">
+                <ScrollViewer>
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Driver Specifications" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,8" />
+                        
+                        <StackPanel Visibility="{Binding SelectedDriver, Converter={StaticResource NullToVisibilityConverter}, FallbackValue=Visible}">
+                            <TextBlock Text="Device Name" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding SelectedDriver.DeviceName}" TextWrapping="Wrap" Margin="0,0,0,12" />
+
+                            <TextBlock Text="Provider" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding SelectedDriver.DriverProvider}" Margin="0,0,0,12" />
+
+                            <TextBlock Text="Release Version" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding SelectedDriver.Version}" Margin="0,0,0,12" />
+
+                            <TextBlock Text="Release Date" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding SelectedDriver.ReleaseDate}" Margin="0,0,0,12" />
+
+                            <TextBlock Text="INF Path" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding SelectedDriver.InfFile}" Margin="0,0,0,12" />
+
+                            <TextBlock Text="Device Instance ID" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding SelectedDriver.DeviceInstanceId}" TextWrapping="Wrap" FontSize="11" Margin="0,0,0,12" />
+
+                            <TextBlock Text="Signature Integrity" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding SelectedDriver.WhqlStatus}" Margin="0,0,0,12" />
+
+                            <TextBlock Text="Status" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding SelectedDriver.CurrentStatus}" Margin="0,0,0,12" />
+                        </StackPanel>
+
+                        <TextBlock Text="Select a device driver from the inventory to view specifications." 
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,48,0,0"
+                                   Visibility="{Binding SelectedDriver, Converter={StaticResource NullToVisibilityInverseConverter}, FallbackValue=Collapsed}"
+                                   Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- Summary Status Footer -->
+        <Grid Grid.Row="2" Margin="0,8,0,0">
+            <TextBlock Text="Scan system driver configurations." Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+        </Grid>
+    </Grid>
+</Page>

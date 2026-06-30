@@ -1,0 +1,65 @@
+<Page
+    x:Class="DriverManagerPro.App.Views.RestorePointPage"
+    x:Name="RestorePointPageRoot"
+    xmlns="http://schemas.microsoft.com/winfx/2000/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:DriverManagerPro.Core.Models"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="16">
+        <!-- Configuration Panel -->
+        <Border Grid.Row="0" CornerRadius="8" Padding="16" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" RowDefinitions="Auto">
+                <StackPanel Grid.Column="0" Spacing="4">
+                    <TextBlock Text="Create New Restore Checkpoint" FontWeight="SemiBold"/>
+                    <TextBox Text="{Binding NewRestoreDescription, Mode=TwoWay}" PlaceholderText="E.g., Before installing Intel Network Driver v26.4"/>
+                </StackPanel>
+                
+                <Button Grid.Column="1" Content="Create Checkpoint" Command="{Binding CreatePointCommand}" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Bottom"/>
+            </Grid>
+        </Border>
+
+        <!-- Restore Points Grid -->
+        <Grid Grid.Row="1" ColumnDefinitions="2*,*">
+            <!-- Table List -->
+            <Border Grid.Column="0" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Padding="12" Margin="0,0,12,0">
+                <Grid RowDefinitions="Auto,*">
+                    <TextBlock Grid.Row="0" Text="Detected Restore Checkpoints" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,12"/>
+                    <ListView Grid.Row="1" ItemsSource="{Binding RestorePoints}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="models:RestorePointItem">
+                                <Grid ColumnDefinitions="*,Auto" Padding="4,8">
+                                    <StackPanel Grid.Column="0" Spacing="2">
+                                        <TextBlock Text="{Binding Description}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding CreationTime}" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                                        <TextBlock Text="{Binding SequenceNumber, StringFormat='Seq: \{0\}'}" VerticalAlignment="Center" FontSize="11" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                                        <!-- Note: Command binding uses VM from DataContext of ListView parent -->
+                                        <Button Content="Delete" Command="{Binding DataContext.DeletePointCommand, ElementName=RestorePointPageRoot}" CommandParameter="{Binding}" FontSize="11" Foreground="{StaticResource StatusDanger}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </Border>
+
+            <!-- Diagnostic instructions -->
+            <Border Grid.Column="1" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" Padding="16">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="Checkpoint Management" Style="{StaticResource SubtitleTextBlockStyle}"/>
+                    <TextBlock Text="System Restore protects system configurations by tracking installation states. You can revert your computer to any restore point listed here using native Windows tools." TextWrapping="Wrap" Style="{StaticResource BodyTextBlockStyle}"/>
+                    
+                    <Button Content="Launch Native System Restore Dialog" Click="LaunchSystemRestore_Click" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Status footer -->
+        <TextBlock Grid.Row="2" Text="{Binding StatusText}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+    </Grid>
+</Page>

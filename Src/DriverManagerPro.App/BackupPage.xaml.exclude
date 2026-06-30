@@ -1,0 +1,82 @@
+<Page
+    x:Class="DriverManagerPro.App.Views.BackupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2000/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2000/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:DriverManagerPro.Core.Models"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="16" RowSpacing="12">
+        <!-- Configuration Panel -->
+        <Border Grid.Row="0" CornerRadius="8" Padding="16" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="12" ColumnSpacing="12">
+                <StackPanel Grid.Row="0" Grid.Column="0" Spacing="4">
+                    <TextBlock Text="Backup Location Directory" FontWeight="SemiBold"/>
+                    <TextBox Text="{Binding BackupDestination, Mode=TwoWay}" PlaceholderText="C:\Users\...\DriverManagerPro\Backups"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Row="0" Grid.Column="1" VerticalAlignment="Bottom" Orientation="Horizontal" Spacing="16">
+                    <CheckBox Content="Compress Backup (.zip)" IsChecked="{Binding CompressBackup, Mode=TwoWay}"/>
+                    <Button Content="Scan Drivers" Command="{Binding LoadDriversCommand}"/>
+                    <Button Content="Start Backup Process" Command="{Binding StartBackupCommand}" Style="{StaticResource AccentButtonStyle}"/>
+                </StackPanel>
+
+                <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto" ColumnSpacing="12" Visibility="{Binding IsWorking, Converter={StaticResource NullToVisibilityConverter}, FallbackValue=Collapsed}">
+                    <ProgressBar Grid.Column="0" Value="{Binding ProgressValue}" Maximum="100" VerticalAlignment="Center" Height="8"/>
+                    <TextBlock Grid.Column="1" Text="{Binding StatusText}" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Dynamic Working Message (Alternative when not actively backing up) -->
+        <TextBlock Grid.Row="1" Text="Systems Driver Manifest to Backup" Style="{StaticResource SubheaderTextBlockStyle}" Visibility="{Binding IsWorking, Converter={StaticResource NullToVisibilityInverseConverter}, FallbackValue=Visible}"/>
+
+        <!-- Drivers Backup Grid -->
+        <Grid Grid.Row="2" ColumnDefinitions="2*,*" ColumnSpacing="12">
+            <Border Grid.Column="0" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Padding="4">
+                <ListView ItemsSource="{Binding Drivers}">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="*,Auto" Padding="8,4">
+                                <StackPanel Grid.Column="0" Spacing="2">
+                                    <TextBlock Text="{Binding FriendlyName}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding Manufacturer}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="{Binding Version}" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Border>
+
+            <!-- Backup History list -->
+            <Border Grid.Column="1" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" Padding="16">
+                <Grid RowDefinitions="Auto,*">
+                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+                        <TextBlock Grid.Column="0" Text="Backup History" Style="{StaticResource SubtitleTextBlockStyle}"/>
+                        <Button Grid.Column="1" Content="Refresh" Command="{Binding RefreshHistoryCommand}" Padding="8,4" FontSize="11"/>
+                    </Grid>
+                    
+                    <ListView Grid.Row="1" ItemsSource="{Binding BackupHistory}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Padding="4,8" BorderThickness="0,0,0,1" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}">
+                                    <TextBlock Text="{Binding Description}" FontWeight="SemiBold" FontSize="13" TextWrapping="Wrap"/>
+                                    <Grid Margin="0,4,0,0">
+                                        <TextBlock Text="{Binding Timestamp}" FontSize="10" HorizontalAlignment="Left" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                                        <TextBlock Text="{Binding Status}" FontSize="10" HorizontalAlignment="Right" Foreground="{StaticResource StatusSuccess}"/>
+                                    </Grid>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Status footer -->
+        <TextBlock Grid.Row="3" Text="{Binding StatusText}" Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+    </Grid>
+</Page>
