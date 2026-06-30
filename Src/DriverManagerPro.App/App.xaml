@@ -5,10 +5,6 @@
     xmlns:local="using:DriverManagerPro.App">
     <Application.Resources>
         <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
-            </ResourceDictionary.MergedDictionaries>
-            
             <SolidColorBrush x:Key="BrandPrimary" Color="#0D6EFD"/>
             <SolidColorBrush x:Key="StatusSuccess" Color="#198754"/>
             <SolidColorBrush x:Key="StatusWarning" Color="#FFC107"/>
@@ -16,4 +12,3 @@
         </ResourceDictionary>
     </Application.Resources>
 </Application>
-
